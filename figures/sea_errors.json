@@ -1,0 +1,50 @@
+{
+  "source": "documented run artifacts (run_20261028_034959 split, run_20261111_125629 selection + CNN checkpoint)",
+  "channels": [
+    "NDVI",
+    "B8A",
+    "B7",
+    "B8",
+    "B6",
+    "VH",
+    "B11",
+    "elevation",
+    "B5"
+  ],
+  "lightgbm_accuracy_pct": 96.67,
+  "cnn_accuracy_pct": 90.0,
+  "cnn_checkpoint": {
+    "epoch": 9,
+    "val_loss": 0.14297877252101898
+  },
+  "errors": {
+    "LightGBM (108 features, MDI top-9)": [
+      {
+        "true": "Sugarcane",
+        "pred": "Rice",
+        "lat": 15.5741311,
+        "lon": 100.144991
+      }
+    ],
+    "TemporalCNN1D (108 features, MDI top-9)": [
+      {
+        "true": "Rice",
+        "pred": "Sugarcane",
+        "lat": 15.0205971,
+        "lon": 100.1407
+      },
+      {
+        "true": "Rice",
+        "pred": "Sugarcane",
+        "lat": 15.9664342,
+        "lon": 100.124894
+      },
+      {
+        "true": "Rice",
+        "pred": "Sugarcane",
+        "lat": 16.2334986,
+        "lon": 100.457884
+      }
+    ]
+  }
+}

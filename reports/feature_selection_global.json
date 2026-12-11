@@ -1,0 +1,78 @@
+{
+  "protocol": "Random Forest MDI (400 trees), train split only, seed 42, spatial-group split identical to benchmark_full.py",
+  "split": {
+    "split_type": "spatial-group",
+    "attempts": 1,
+    "train_groups": 144,
+    "val_groups": 18,
+    "test_groups": 19,
+    "class_counts": {
+      "train": {
+        "Rice": 1465,
+        "Corn": 2490,
+        "Sugarcane": 508,
+        "Other": 23173
+      },
+      "val": {
+        "Rice": 1108,
+        "Corn": 772,
+        "Sugarcane": 119,
+        "Other": 4335
+      },
+      "test": {
+        "Rice": 156,
+        "Corn": 212,
+        "Sugarcane": 120,
+        "Other": 2546
+      }
+    }
+  },
+  "train_n": 27636,
+  "selection_report": {
+    "method": "importance",
+    "criteria": "top-18 channels by Random Forest MDI",
+    "n_channels_before": 18,
+    "n_channels_after": 18,
+    "kept": [
+      "temperature_2m",
+      "total_precipitation",
+      "elevation",
+      "B11",
+      "NDVI",
+      "B12",
+      "B9",
+      "B4",
+      "B5",
+      "B7",
+      "B2",
+      "B6",
+      "B8A",
+      "VH",
+      "B8",
+      "B3",
+      "VV",
+      "slope"
+    ],
+    "dropped": [],
+    "scores": {
+      "VV": 0.033046,
+      "VH": 0.036286,
+      "B2": 0.038644,
+      "B3": 0.035642,
+      "B4": 0.040899,
+      "B5": 0.039555,
+      "B6": 0.037982,
+      "B7": 0.039127,
+      "B8": 0.036266,
+      "B8A": 0.036915,
+      "B9": 0.041952,
+      "B11": 0.052103,
+      "B12": 0.049588,
+      "temperature_2m": 0.147724,
+      "total_precipitation": 0.139074,
+      "elevation": 0.128113,
+      "slope": 0.01743,
+      "NDVI": 0.049657
+    }
+  }
+}
