@@ -352,24 +352,27 @@ def add_spectral_indices(df: pd.DataFrame, channels: List[str]):
 
 
 def add_sar_features(df: pd.DataFrame, channels: List[str]):
-    """Radar feature engineering: monthly VV-VH ratio/difference plus eight
+    """Radar feature engineering: monthly VV-VH ratio (in dB) plus eight
     annual VV/VH statistics (mean/std/min/max). Returns ``(df, channels)``.
+
+    The ratio VV/VH in decibels equals VV - VH. The sign-reversed
+    VH - VV duplicate is intentionally not added because it is perfectly
+    collinear with VV - VH.
     """
     p = "S1_" if "S1_VV" in channels else ""
     vv, vh = f"{p}VV", f"{p}VH"
     out = df.copy()
     for m in MONTHS:
         out[f"VV_over_VH_{m}"] = out[f"{vv}_{m}"] - out[f"{vh}_{m}"]
-        out[f"VH_minus_VV_{m}"] = out[f"{vh}_{m}"] - out[f"{vv}_{m}"]
     for name, base in (("VV", vv), ("VH", vh)):
         a = out[[f"{base}_{m}" for m in MONTHS]].to_numpy(dtype=np.float32)
         out[f"{name}_annual_mean"] = a.mean(axis=1)
         out[f"{name}_annual_std"] = a.std(axis=1)
         out[f"{name}_annual_min"] = a.min(axis=1)
         out[f"{name}_annual_max"] = a.max(axis=1)
-    print("[feature_engineering] added SAR channels VV_over_VH, VH_minus_VV "
+    print("[feature_engineering] added SAR channel VV_over_VH "
           "+ 8 annual radar statistics (static)")
-    return out, channels + ["VV_over_VH", "VH_minus_VV"]
+    return out, channels + ["VV_over_VH"]
 
 
 def temporal_collapse(df: pd.DataFrame, channels: List[str],

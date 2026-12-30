@@ -42,7 +42,7 @@ FE_ORDER = ["baseline", "mdi9", "variance9", "indices", "sar", "collapse",
             "cnn2d"]
 FE_LABELS = {"baseline": "baseline (216)", "mdi9": "mdi9 (108)",
              "variance9": "variance9 (108)", "indices": "indices (264)",
-             "sar": "sar (248)", "collapse": "collapse (72)",
+             "sar": "sar (236)", "collapse": "collapse (72)",
              "cnn2d": "cnn2d (216, 2D)"}
 ACC_C = "#9AA0A6"   # accuracy bars
 F1_C = "#4477AA"    # macro-F1 bars
@@ -71,22 +71,22 @@ def load_global_matrix():
     return matrix
 
 
-# SEA subset numbers from docs/FEATURE_ENGINEERING_RESULTS.md +
-# reports/FE_BEFORE_AFTER.md (runs 20261028_034959 / 20261111_125629).
+# SEA binary (Padi vs Tebu) numbers from reports/sea_binary_results.json.
+# Corn and Other singletons were excluded before training/evaluation.
 SEA_ACC = {  # model: (acc BEFORE 216, acc AFTER 108)
-    "LightGBM": (93.33, 96.67), "XGBoost": (93.33, 96.67),
+    "LightGBM": (100.00, 96.67), "XGBoost": (96.67, 96.67),
     "RandomForest": (96.67, 96.67), "ExtraTrees": (96.67, 96.67),
-    "TemporalCNN1D": (86.67, 90.00)}
+    "TemporalCNN1D": (93.33, 86.67)}
 SEA_F1 = {  # model: (F1 BEFORE, F1 AFTER)
-    "LightGBM": (65.38, 89.09), "XGBoost": (73.21, 89.09),
+    "LightGBM": (100.00, 89.09), "XGBoost": (89.09, 89.09),
     "RandomForest": (89.09, 89.09), "ExtraTrees": (89.09, 89.09),
-    "TemporalCNN1D": (76.00, 80.39)}
+    "TemporalCNN1D": (85.58, 71.15)}
 
-SEA_MDI = {  # channel: share %, docs/FEATURE_ENGINEERING_RESULTS.md section 3.1
-    "NDVI": 12.1, "B8A": 10.1, "B7": 9.7, "B8": 9.5, "B6": 8.8,
-    "VH": 6.7, "B11": 5.8, "elevation": 4.5, "B5": 4.4, "B4": 4.1,
-    "B12": 3.8, "temperature_2m": 3.6, "VV": 3.5, "total_precipitation": 3.4,
-    "B3": 3.1, "B9": 2.9, "B2": 2.6, "slope": 1.3}
+SEA_MDI = {  # channel: share %, reports/sea_binary_selection.json (binary SEA)
+    "NDVI": 12.2, "B8": 11.4, "B8A": 10.4, "B7": 10.1, "B6": 9.7,
+    "VH": 6.3, "B11": 5.9, "elevation": 4.1, "B12": 4.0,
+    "total_precipitation": 3.8, "B4": 3.2, "B3": 3.2, "B9": 3.0,
+    "B5": 3.0, "B2": 2.8, "VV": 2.8, "temperature_2m": 2.5, "slope": 1.7}
 
 GROUP_COLORS = {
     "NDVI": "#228833", "B5": "#4477AA", "B6": "#4477AA", "B7": "#4477AA",
@@ -169,7 +169,7 @@ def fig_benchmark_accuracy_f1():
                                                fc="#EDEDED", ec="none", zorder=0))
                     ax.text(j, i, "N/A", ha="center", va="center",
                             fontsize=7, color="#999999")
-        ax.set_title(f"SEA test (n = 30): "
+        ax.set_title(f"SEA binary Padi-Tebu test (n = 30): "
                      f"{'Accuracy' if col == 0 else 'Macro-F1'} (%)",
                      fontsize=9)
         fig.colorbar(im, ax=ax, fraction=0.046, pad=0.02)
@@ -213,11 +213,11 @@ def fig_pruning_vs_variance():
     ax.set_axisbelow(True)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.set_title("SEA subset (n = 126; train = 87)", fontsize=10.8,
+    ax.set_title("SEA binary (n = 124; train = 85)", fontsize=10.8,
                  fontweight="bold", pad=30)
     ax.text(0.5, 1.015,
-            "MDI pruning: XGBoost/LightGBM +3.34 pp · CNN 1D +3.33 pp\n"
-            "Random Forest/Extra Trees unchanged", transform=ax.transAxes,
+            "MDI pruning: LightGBM −3.33 pp · CNN 1D −6.66 pp\n"
+            "XGBoost/Random Forest/Extra Trees unchanged", transform=ax.transAxes,
             ha="center", va="bottom", fontsize=8.8, style="italic",
             color="#444444")
 
@@ -311,11 +311,11 @@ def fig_mdi_global_vs_sea():
     fig, axes = plt.subplots(1, 2, figsize=(8.8, 7.0),
                              gridspec_kw={"wspace": 0.55})
     panels = [
-        (axes[0], SEA_MDI, "SEA subset (n = 126; train = 87)",
-         "red-edge B5–B8A 33.0% · NDVI 12.1%\n"
-         "VH 6.7% (≈2× VV) · SHAP ρ = 0.979"),
+        (axes[0], SEA_MDI, "SEA binary (n = 124; train = 85)",
+         "red-edge B5–B8A 33.2% · NDVI 12.2%\n"
+         "VH 6.3% (≈2.3× VV) · SHAP ρ = 0.979"),
         (axes[1], global_mdi, "Global (n = 37,004; train = 27,636)",
-         "climate + terrain 41.5%\nspectral/SAR bands 3.3–5.2%"),
+         "climate+terrain top-3 41.5%, with slope 43.2%\nspectral/SAR bands 3.3–5.2%"),
     ]
     xmax = 16.0
     for ax, scores, title, note in panels:
@@ -361,9 +361,9 @@ def fig_mdi_global_vs_sea():
 
 def fig_cnn_progression():
     steps = ["1D CNN\n(216)", "mdi9\n(108)", "indices\n(264)",
-             "sar\n(248)", "2D CNN\n(216, 2D)"]
-    f1 = [64.29, 68.44, 72.55, 72.90, 73.36]
-    acc = [91.27, 91.63, 89.32, 91.73, 92.78]
+             "sar\n(236)", "2D CNN\n(216, 2D)"]
+    f1 = [64.29, 68.44, 72.55, 68.17, 73.36]
+    acc = [91.27, 91.63, 89.32, 90.01, 92.78]
     fig, axes = plt.subplots(1, 2, figsize=(6.9, 5.0))
     for ax, vals, ylab, title, color, ylims in [
             (axes[0], f1, "Active-class Macro-F1 (%)",
@@ -387,15 +387,15 @@ def fig_cnn_progression():
         if ax is axes[0]:
             ax.annotate("indices F1: +8.26 pp\n(vs 1D baseline)",
                         xy=(2, 72.55),
-                        xytext=(2.60, 69.5), fontsize=7.2,
+                        xytext=(1.55, 74.7), fontsize=7.2,
                         color="#b02418", ha="center", va="center",
                         bbox=dict(boxstyle="round,pad=0.25", fc="white",
                                   ec="#E6B8B2", lw=0.6, alpha=0.95),
                         arrowprops=dict(arrowstyle="->", color="#b02418",
                                         lw=1.0))
-            ax.annotate("sar F1: +8.61 pp\n(vs 1D baseline)",
-                        xy=(3, 72.90),
-                        xytext=(3.30, 71.1), fontsize=7.2, color="#1a5e2a",
+            ax.annotate("sar (236): +3.88 pp\n(duplicate VH−VV removed)",
+                        xy=(3, 68.17),
+                        xytext=(3.15, 71.4), fontsize=7.2, color="#1a5e2a",
                         ha="center", va="center",
                         bbox=dict(boxstyle="round,pad=0.25", fc="white",
                                   ec="#B7D8BE", lw=0.6, alpha=0.95),

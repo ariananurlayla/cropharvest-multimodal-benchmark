@@ -32,10 +32,8 @@ COLORS = {"Rice": "#4477AA", "Corn": "#EE6677",
 S2_BANDS = ["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B8A",
             "B9", "B11", "B12"]
 
-GLOBAL_SEL = os.path.join(ROOT, "outputs", "benchmark_full_20261118_074127",
-                          "feature_selection.json")
-SEA_SEL = os.path.join(ROOT, "outputs", "run_20261111_125629",
-                       "reports", "feature_selection.json")
+GLOBAL_SEL = os.path.join(ROOT, "reports", "feature_selection_global.json")
+SEA_SEL = os.path.join(ROOT, "reports", "sea_binary_selection.json")
 
 
 def load_df():
@@ -312,7 +310,7 @@ def fig_sensor_importance():
     fig, ax = plt.subplots(figsize=(6.8, 3.25))
     fig.patch.set_facecolor("white")
     ys = [1, 0]
-    labels = ["Global\n(train n = 27,636)", "SEA\n(train n = 87)"]
+    labels = ["Global\n(train n = 27,636)", "SEA binary\n(train n = 85)"]
     for y, vals in zip(ys, [glob, sea]):
         left = 0
         for (name, _, color), val in zip(groups, vals):

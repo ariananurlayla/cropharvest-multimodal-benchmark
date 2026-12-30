@@ -1,0 +1,1383 @@
+{
+ "description": "Binary Padi-vs-Tebu SEA study. Corn and Other singletons were excluded before training/evaluation.",
+ "n_source_rows": 126,
+ "n_excluded_singletons": 2,
+ "n_kept": 124,
+ "class_names": [
+  "Padi",
+  "Tebu"
+ ],
+ "split_counts": {
+  "train": {
+   "0": 64,
+   "1": 21
+  },
+  "val": {
+   "0": 8,
+   "1": 1
+  },
+  "test": {
+   "0": 27,
+   "1": 3
+  }
+ },
+ "selection": {
+  "method": "importance",
+  "criteria": "top-9 channels by Random Forest MDI",
+  "n_channels_before": 18,
+  "n_channels_after": 9,
+  "kept": [
+   "NDVI",
+   "B8",
+   "B8A",
+   "B7",
+   "B6",
+   "VH",
+   "B11",
+   "elevation",
+   "B12"
+  ],
+  "dropped": [
+   "VV",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B9",
+   "temperature_2m",
+   "total_precipitation",
+   "slope"
+  ],
+  "scores": {
+   "VV": 0.027603,
+   "VH": 0.063494,
+   "B2": 0.027704,
+   "B3": 0.031855,
+   "B4": 0.031993,
+   "B5": 0.030194,
+   "B6": 0.096703,
+   "B7": 0.100646,
+   "B8": 0.113544,
+   "B8A": 0.103656,
+   "B9": 0.030327,
+   "B11": 0.059116,
+   "B12": 0.040282,
+   "temperature_2m": 0.025244,
+   "total_precipitation": 0.037737,
+   "elevation": 0.041,
+   "slope": 0.016789,
+   "NDVI": 0.122112
+  },
+  "mdi_scores": {
+   "VV": 0.027603,
+   "VH": 0.063494,
+   "B2": 0.027704,
+   "B3": 0.031855,
+   "B4": 0.031993,
+   "B5": 0.030194,
+   "B6": 0.096703,
+   "B7": 0.100646,
+   "B8": 0.113544,
+   "B8A": 0.103656,
+   "B9": 0.030327,
+   "B11": 0.059116,
+   "B12": 0.040282,
+   "temperature_2m": 0.025244,
+   "total_precipitation": 0.037737,
+   "elevation": 0.041,
+   "slope": 0.016789,
+   "NDVI": 0.122112
+  },
+  "shap_scores": {
+   "VV": 0.000817,
+   "VH": 0.002413,
+   "B2": 0.000835,
+   "B3": 0.001059,
+   "B4": 0.001006,
+   "B5": 0.000882,
+   "B6": 0.003928,
+   "B7": 0.004166,
+   "B8": 0.004488,
+   "B8A": 0.00419,
+   "B9": 0.000947,
+   "B11": 0.002186,
+   "B12": 0.001194,
+   "temperature_2m": 0.00093,
+   "total_precipitation": 0.001298,
+   "elevation": 0.001278,
+   "slope": 0.000558,
+   "NDVI": 0.005038
+  },
+  "shap_spearman_rho": 0.97936,
+  "top7_mdi": [
+   "NDVI",
+   "B8",
+   "B8A",
+   "B7",
+   "B6",
+   "VH",
+   "B11"
+  ],
+  "top7_shap": [
+   "NDVI",
+   "B8",
+   "B8A",
+   "B7",
+   "B6",
+   "VH",
+   "B11"
+  ],
+  "top7_identical": true
+ },
+ "results": {
+  "baseline": {
+   "LightGBM": {
+    "n": 30,
+    "accuracy_pct": 100.0,
+    "macro_f1_pct": 100.0,
+    "confusion_matrix": [
+     [
+      27,
+      0
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "per_class": {
+     "Padi": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 27
+     },
+     "Tebu": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3
+     }
+    },
+    "seconds": 1.5,
+    "y_true": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "y_pred": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "XGBoost": {
+    "n": 30,
+    "accuracy_pct": 96.67,
+    "macro_f1_pct": 89.09,
+    "confusion_matrix": [
+     [
+      27,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "per_class": {
+     "Padi": {
+      "precision": 0.964,
+      "recall": 1.0,
+      "f1": 0.982,
+      "support": 27
+     },
+     "Tebu": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "support": 3
+     }
+    },
+    "seconds": 3.0,
+    "y_true": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "y_pred": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "RandomForest": {
+    "n": 30,
+    "accuracy_pct": 96.67,
+    "macro_f1_pct": 89.09,
+    "confusion_matrix": [
+     [
+      27,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "per_class": {
+     "Padi": {
+      "precision": 0.964,
+      "recall": 1.0,
+      "f1": 0.982,
+      "support": 27
+     },
+     "Tebu": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "support": 3
+     }
+    },
+    "seconds": 2.5,
+    "y_true": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "y_pred": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "ExtraTrees": {
+    "n": 30,
+    "accuracy_pct": 96.67,
+    "macro_f1_pct": 89.09,
+    "confusion_matrix": [
+     [
+      27,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "per_class": {
+     "Padi": {
+      "precision": 0.964,
+      "recall": 1.0,
+      "f1": 0.982,
+      "support": 27
+     },
+     "Tebu": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "support": 3
+     }
+    },
+    "seconds": 2.0,
+    "y_true": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "y_pred": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "TemporalCNN1D": {
+    "test_accuracy_pct": 93.33,
+    "macro_f1_pct": 85.58,
+    "confusion_matrix": [
+     [
+      25,
+      2
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "per_class": {
+     "Padi": {
+      "precision": 1.0,
+      "recall": 0.926,
+      "f1": 0.962
+     },
+     "Tebu": {
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75
+     }
+    },
+    "seconds": 9.6,
+    "y_true": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "y_pred": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "mdi9": {
+   "LightGBM": {
+    "n": 30,
+    "accuracy_pct": 96.67,
+    "macro_f1_pct": 89.09,
+    "confusion_matrix": [
+     [
+      27,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "per_class": {
+     "Padi": {
+      "precision": 0.964,
+      "recall": 1.0,
+      "f1": 0.982,
+      "support": 27
+     },
+     "Tebu": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "support": 3
+     }
+    },
+    "seconds": 0.4,
+    "y_true": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "y_pred": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "XGBoost": {
+    "n": 30,
+    "accuracy_pct": 96.67,
+    "macro_f1_pct": 89.09,
+    "confusion_matrix": [
+     [
+      27,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "per_class": {
+     "Padi": {
+      "precision": 0.964,
+      "recall": 1.0,
+      "f1": 0.982,
+      "support": 27
+     },
+     "Tebu": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "support": 3
+     }
+    },
+    "seconds": 1.3,
+    "y_true": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "y_pred": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "RandomForest": {
+    "n": 30,
+    "accuracy_pct": 96.67,
+    "macro_f1_pct": 89.09,
+    "confusion_matrix": [
+     [
+      27,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "per_class": {
+     "Padi": {
+      "precision": 0.964,
+      "recall": 1.0,
+      "f1": 0.982,
+      "support": 27
+     },
+     "Tebu": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "support": 3
+     }
+    },
+    "seconds": 2.5,
+    "y_true": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "y_pred": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "ExtraTrees": {
+    "n": 30,
+    "accuracy_pct": 96.67,
+    "macro_f1_pct": 89.09,
+    "confusion_matrix": [
+     [
+      27,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "per_class": {
+     "Padi": {
+      "precision": 0.964,
+      "recall": 1.0,
+      "f1": 0.982,
+      "support": 27
+     },
+     "Tebu": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "support": 3
+     }
+    },
+    "seconds": 1.9,
+    "y_true": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "y_pred": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "TemporalCNN1D": {
+    "test_accuracy_pct": 86.67,
+    "macro_f1_pct": 71.15,
+    "confusion_matrix": [
+     [
+      24,
+      3
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "per_class": {
+     "Padi": {
+      "precision": 0.96,
+      "recall": 0.889,
+      "f1": 0.923
+     },
+     "Tebu": {
+      "precision": 0.4,
+      "recall": 0.667,
+      "f1": 0.5
+     }
+    },
+    "seconds": 2.6,
+    "y_true": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "y_pred": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "test_rows": [
+  {
+   "latitude": 14.5995154,
+   "longitude": 100.073947,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1090
+  },
+  {
+   "latitude": 14.7552553,
+   "longitude": 100.115896,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1094
+  },
+  {
+   "latitude": 14.8018299,
+   "longitude": 100.114396,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1095
+  },
+  {
+   "latitude": 14.8014841,
+   "longitude": 100.114731,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1096
+  },
+  {
+   "latitude": 14.8054812,
+   "longitude": 100.12007,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1097
+  },
+  {
+   "latitude": 14.8750872,
+   "longitude": 100.097429,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1098
+  },
+  {
+   "latitude": 14.9299446,
+   "longitude": 100.085625,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1099
+  },
+  {
+   "latitude": 15.0205971,
+   "longitude": 100.1407,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1100
+  },
+  {
+   "latitude": 15.0667502,
+   "longitude": 100.167342,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1101
+  },
+  {
+   "latitude": 15.0841004,
+   "longitude": 100.185202,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1102
+  },
+  {
+   "latitude": 15.0853937,
+   "longitude": 100.178836,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1103
+  },
+  {
+   "latitude": 15.0735499,
+   "longitude": 100.174167,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1104
+  },
+  {
+   "latitude": 15.0667477,
+   "longitude": 100.168347,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1105
+  },
+  {
+   "latitude": 15.0671713,
+   "longitude": 100.16804,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1106
+  },
+  {
+   "latitude": 15.5744812,
+   "longitude": 100.145423,
+   "crop_class": 1,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1107
+  },
+  {
+   "latitude": 15.5741311,
+   "longitude": 100.144991,
+   "crop_class": 1,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1108
+  },
+  {
+   "latitude": 15.9659386,
+   "longitude": 100.128511,
+   "crop_class": 1,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1109
+  },
+  {
+   "latitude": 15.9664342,
+   "longitude": 100.124894,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1110
+  },
+  {
+   "latitude": 16.3053752,
+   "longitude": 100.397182,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1221
+  },
+  {
+   "latitude": 16.4873457,
+   "longitude": 100.437456,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1222
+  },
+  {
+   "latitude": 16.2462134,
+   "longitude": 100.415132,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1223
+  },
+  {
+   "latitude": 16.2530792,
+   "longitude": 100.412769,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1224
+  },
+  {
+   "latitude": 16.2610979,
+   "longitude": 100.413238,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1225
+  },
+  {
+   "latitude": 16.2672476,
+   "longitude": 100.418087,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1226
+  },
+  {
+   "latitude": 16.22165,
+   "longitude": 100.457036,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1227
+  },
+  {
+   "latitude": 16.2149327,
+   "longitude": 100.456769,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1230
+  },
+  {
+   "latitude": 16.3048083,
+   "longitude": 100.397163,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1255
+  },
+  {
+   "latitude": 16.2334986,
+   "longitude": 100.457884,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1256
+  },
+  {
+   "latitude": 16.2217672,
+   "longitude": 100.45704,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1257
+  },
+  {
+   "latitude": 16.214915,
+   "longitude": 100.456746,
+   "crop_class": 0,
+   "source_dataset": "croplands",
+   "cropharvest_index": 1258
+  }
+ ],
+ "errors": {
+  "baseline/LightGBM": [],
+  "baseline/XGBoost": [
+   {
+    "latitude": 15.5741311,
+    "longitude": 100.144991,
+    "true": "Tebu",
+    "pred": "Padi"
+   }
+  ],
+  "baseline/RandomForest": [
+   {
+    "latitude": 15.5741311,
+    "longitude": 100.144991,
+    "true": "Tebu",
+    "pred": "Padi"
+   }
+  ],
+  "baseline/ExtraTrees": [
+   {
+    "latitude": 15.5741311,
+    "longitude": 100.144991,
+    "true": "Tebu",
+    "pred": "Padi"
+   }
+  ],
+  "baseline/TemporalCNN1D": [
+   {
+    "latitude": 15.0205971,
+    "longitude": 100.1407,
+    "true": "Padi",
+    "pred": "Tebu"
+   },
+   {
+    "latitude": 15.9664342,
+    "longitude": 100.124894,
+    "true": "Padi",
+    "pred": "Tebu"
+   }
+  ],
+  "mdi9/LightGBM": [
+   {
+    "latitude": 15.5741311,
+    "longitude": 100.144991,
+    "true": "Tebu",
+    "pred": "Padi"
+   }
+  ],
+  "mdi9/XGBoost": [
+   {
+    "latitude": 15.5741311,
+    "longitude": 100.144991,
+    "true": "Tebu",
+    "pred": "Padi"
+   }
+  ],
+  "mdi9/RandomForest": [
+   {
+    "latitude": 15.5741311,
+    "longitude": 100.144991,
+    "true": "Tebu",
+    "pred": "Padi"
+   }
+  ],
+  "mdi9/ExtraTrees": [
+   {
+    "latitude": 15.5741311,
+    "longitude": 100.144991,
+    "true": "Tebu",
+    "pred": "Padi"
+   }
+  ],
+  "mdi9/TemporalCNN1D": [
+   {
+    "latitude": 15.0205971,
+    "longitude": 100.1407,
+    "true": "Padi",
+    "pred": "Tebu"
+   },
+   {
+    "latitude": 15.5741311,
+    "longitude": 100.144991,
+    "true": "Tebu",
+    "pred": "Padi"
+   },
+   {
+    "latitude": 15.9664342,
+    "longitude": 100.124894,
+    "true": "Padi",
+    "pred": "Tebu"
+   },
+   {
+    "latitude": 16.2334986,
+    "longitude": 100.457884,
+    "true": "Padi",
+    "pred": "Tebu"
+   }
+  ]
+ }
+}

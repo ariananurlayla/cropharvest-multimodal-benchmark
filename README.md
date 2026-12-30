@@ -18,6 +18,11 @@ included.
 - Random Forest, Extra Trees, XGBoost, LightGBM, Temporal CNN 1D, and
   Spectral–Temporal CNN 2D;
 - the reported global metrics and channel-importance artefacts;
+- a reproducible audit of the label filtering (113,893 raw labels to 37,004 rows);
+- the binary Padi–Tebu Southeast Asia study (124 points), its spatial sample map,
+  and the nearest-neighbour distance analysis;
+- the balanced-training sensitivity experiment (4 × 508 = 2,032 training rows)
+  alongside the original results;
 - per-model global confusion matrices on the baseline 216-feature stack;
 - the MDI/SHAP validation artefact behind the ρ = 0.979 rank correlation;
 - the final thesis figures and the scripts that regenerate them.
@@ -42,10 +47,25 @@ included.
 │   ├── thesis_figures.py
 │   ├── thesis_diagrams.py
 │   ├── pattern_exploration.py
-│   └── confusion_matrices.py
+│   ├── confusion_matrices.py
+│   ├── dataset_audit.py
+│   ├── sea_binary_study.py
+│   ├── sea_sample_map.py
+│   ├── sea_binary_error_map.py
+│   ├── balanced_experiment.py
+│   ├── balanced_per_class.py
+│   └── balanced_comparison_figure.py
 ├── reports/
 │   ├── benchmark_full_results.json
+│   ├── sar_revision_results.json
 │   ├── feature_selection_global.json
+│   ├── dataset_audit.json
+│   ├── sea_binary_results.json
+│   ├── sea_binary_selection.json
+│   ├── sea_split_assignment.csv
+│   ├── sea_leakage_analysis.json
+│   ├── balanced_experiment_results.json
+│   ├── balanced_per_class.json
 │   └── shap_mdi_validation.json
 ├── figures/
 │   └── ... final thesis figures
@@ -125,6 +145,18 @@ python scripts/split_map_full.py
 
 # Confusion matrices for all six models (requires a completed benchmark run)
 python scripts/confusion_matrices.py --run-dir outputs/benchmark_full_<timestamp>
+
+# Dataset audit and SEA binary study
+python scripts/dataset_audit.py --labels data/cropharvest/labels.geojson \
+    --csv data/cropharvest/cropharvest_features_o50000_s42.csv
+python scripts/sea_binary_study.py
+python scripts/sea_sample_map.py
+python scripts/sea_binary_error_map.py
+
+# Balanced-training sensitivity experiment
+python scripts/balanced_experiment.py
+python scripts/balanced_per_class.py
+python scripts/balanced_comparison_figure.py
 ```
 
 The confusion-matrix script retrains the four tree baselines on the baseline
@@ -148,15 +180,24 @@ completed benchmark run.
 
 - Best full-dataset model: **Spectral–Temporal CNN 2D** — 92.78% accuracy and
   73.36% active-class macro-F1.
-- The CNN 2D margin over the best 1D CNN (`sar`) is only +1.05 pp accuracy and
-  +0.46 pp macro-F1. With a single seed, this is a descriptive difference, not
-  a significance claim.
-- MDI pruning (`mdi9`) improves the boosting models on the small
-  Southeast-Asia subset and is neutral on the global benchmark.
-- Variance-based channel selection collapses tree-model performance, showing
-  that variance is not a substitute for feature importance.
-- Southeast-Asia test errors are concentrated in two adjacent 1° grid cells in
-  the Thai rice–sugarcane belt.
+- Best 1D-CNN configuration on macro-F1 is **`indices`** (72.55%); it reaches
+  this with 264 features, while accuracy dips to 89.32%. After removing the
+  duplicate `VH−VV` channel (Pearson r = −1 with `VV−VH`), `sar` has 236
+  features and reaches 90.01% accuracy / 68.17% macro-F1. The CNN 2D margin
+  over the best 1D CNN is +1.15 pp accuracy (vs `mdi9`) and +0.81 pp macro-F1
+  (vs `indices`); with a single seed this is descriptive, not a significance
+  claim.
+- MDI pruning (`mdi9`) is neutral on the global benchmark but is not consistently
+  helpful on the small binary Southeast-Asia subset (LightGBM and CNN 1D drop).
+- `variance9` is retained as a negative control only: after per-column
+  z-scoring, every channel's normalized variance is ~1 (0.9990–1.0000), so the
+  selection is effectively a numerical tie-break.
+- On the binary SEA study (Padi vs Tebu, 124 points), all errors are Padi–Tebu
+  confusions in two Thai cells; one test cell borders the validation cell
+  (minimum point distance 4.9 km), so the spatial split reduces but does not
+  eliminate spatial autocorrelation.
+- Balanced training (undersampling to 2,032 rows) raises Sugarcane recall but
+  lowers accuracy by 7.9–17.9 pp and macro-F1 for five of six models.
 
 Detailed metrics are in `reports/benchmark_full_results.json`. Confusion-matrix
 counts are in `figures/confusion_matrices_summary.json`, and the 18 MDI scores

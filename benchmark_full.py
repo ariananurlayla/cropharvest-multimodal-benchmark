@@ -11,8 +11,8 @@ SpectralTemporalCNN2D experiment on the complete feature set:
     mdi9       - top-9 channels by Random-Forest MDI, fitted on TRAIN only
     variance9  - top-9 channels by standardised variance, TRAIN only
     indices    - baseline + NDWI/LSWI/NDRE/EVI spectral indices (22 channels)
-    sar        - baseline + VV-VH dB ratio + VH-VV difference channels and
-                 8 annual radar statistics (literature-inspired)
+    sar        - baseline + VV-VH dB ratio channel and 8 annual radar
+                 statistics (literature-inspired; duplicate VH-VV removed)
     collapse   - 'no time info': each channel collapses to annual
                  mean/std/min/max (72 static features; CNN not applicable)
 
@@ -148,8 +148,8 @@ def _fe_indices(df, state, config):
 def _fe_sar(df, state, config):
     out, channels = fe.add_sar_features(df, list(CROPHARVEST_CHANNELS))
     return out, channels, {
-        "desc": "baseline + VV-VH dB ratio and VH-VV difference channels + "
-                "8 annual VV/VH statistics (radar engineering), "
+        "desc": "baseline + VV-VH dB ratio channel + 8 annual VV/VH "
+                "statistics (radar engineering; duplicate VH-VV removed), "
                 "linear cloud-gap interpolation (no-op: CropHarvest composites "
                 "are cloud-free)",
         "cloud_interp": "linear"}
@@ -252,6 +252,8 @@ def main():
     ap.add_argument("--outdir", default=None)
     ap.add_argument("--report-only", default=None,
                     help="write the report + map from a results.json")
+    ap.add_argument("--skip-2d", action="store_true",
+                    help="skip the dedicated SpectralTemporalCNN2D run")
     args = ap.parse_args()
 
     if args.report_only:
@@ -341,16 +343,17 @@ def main():
         log(f"{fe_name} total: {round(time.time() - t0, 1)}s")
 
     # dedicated 2D spectral-temporal CNN on the complete, unreduced stack
-    log("=== dedicated: SpectralTemporalCNN2D on the complete stack ===")
-    state = {}
-    train_f, chans, _ = FE_BUILDERS["baseline"](train_df, state, config)
-    val_f, _, _ = FE_BUILDERS["baseline"](val_df, state, config)
-    test_f, _, _ = FE_BUILDERS["baseline"](test_df, state, config)
-    results["results"]["cnn2d"] = {}
-    run_cnn(train_f, val_f, test_f, config, chans, "cnn2d",
-            results["results"], log, device, model_cls=CropClassifier2D,
-            model_label="SpectralTemporalCNN2D",
-            ckpt_dir=os.path.join(outdir, "weights"))
+    if not args.skip_2d:
+        log("=== dedicated: SpectralTemporalCNN2D on the complete stack ===")
+        state = {}
+        train_f, chans, _ = FE_BUILDERS["baseline"](train_df, state, config)
+        val_f, _, _ = FE_BUILDERS["baseline"](val_df, state, config)
+        test_f, _, _ = FE_BUILDERS["baseline"](test_df, state, config)
+        results["results"]["cnn2d"] = {}
+        run_cnn(train_f, val_f, test_f, config, chans, "cnn2d",
+                results["results"], log, device, model_cls=CropClassifier2D,
+                model_label="SpectralTemporalCNN2D",
+                ckpt_dir=os.path.join(outdir, "weights"))
 
     out_json = os.path.join(outdir, "results.json")
     with open(out_json, "w", encoding="utf-8") as f:

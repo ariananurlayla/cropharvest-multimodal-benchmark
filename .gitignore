@@ -11,6 +11,7 @@ env/
 data/
 outputs/
 *.csv
+!reports/sea_split_assignment.csv
 *.pt
 *.pth
 *.ckpt

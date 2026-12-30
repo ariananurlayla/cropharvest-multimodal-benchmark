@@ -1,0 +1,506 @@
+{
+ "n_rows": 126,
+ "class_counts": {
+  "Padi": 99,
+  "Jagung": 1,
+  "Tebu": 25,
+  "Lainnya": 1
+ },
+ "split_counts": {
+  "train": 87,
+  "test": 30,
+  "val": 9
+ },
+ "n_cells": 12,
+ "cells_per_split": {
+  "train": [
+   "-7_108",
+   "-6_108",
+   "11_106",
+   "14_100",
+   "15_103",
+   "15_104",
+   "16_103",
+   "16_104",
+   "17_103"
+  ],
+  "val": [
+   "17_100"
+  ],
+  "test": [
+   "15_100",
+   "16_100"
+  ]
+ },
+ "points_per_cell": {
+  "-6_108": {
+   "split": "train",
+   "n": 6
+  },
+  "-7_108": {
+   "split": "train",
+   "n": 5
+  },
+  "11_106": {
+   "split": "train",
+   "n": 8
+  },
+  "14_100": {
+   "split": "train",
+   "n": 47
+  },
+  "15_100": {
+   "split": "test",
+   "n": 14
+  },
+  "15_103": {
+   "split": "train",
+   "n": 1
+  },
+  "15_104": {
+   "split": "train",
+   "n": 4
+  },
+  "16_100": {
+   "split": "test",
+   "n": 16
+  },
+  "16_103": {
+   "split": "train",
+   "n": 4
+  },
+  "16_104": {
+   "split": "train",
+   "n": 3
+  },
+  "17_100": {
+   "split": "val",
+   "n": 9
+  },
+  "17_103": {
+   "split": "train",
+   "n": 9
+  }
+ },
+ "test_cells_touching_train": {
+  "15_100": [
+   "14_100"
+  ],
+  "16_100": []
+ },
+ "test_cells_touching_val": {
+  "15_100": [],
+  "16_100": [
+   "17_100"
+  ]
+ },
+ "test_to_train_min_cell_chebyshev": {
+  "15_100": 1,
+  "16_100": 2
+ },
+ "nearest_test_to_train_summary": {
+  "min_km": 25.027,
+  "median_km": 131.713,
+  "max_km": 237.311,
+  "n_within_5km": 0,
+  "n_within_10km": 0,
+  "n_within_25km": 0,
+  "n_cross_cell_nearest": 30
+ },
+ "nearest_test_to_val_summary": {
+  "min_km": 4.88,
+  "median_km": 110.823,
+  "max_km": 217.878,
+  "n_within_5km": 1,
+  "n_within_10km": 1,
+  "n_within_25km": 1,
+  "n_cross_cell_nearest": 30
+ },
+ "nearest_test_to_train": {
+  "test_row": 0,
+  "test_lat": 14.5995154,
+  "test_lon": 100.073947,
+  "test_class": "Padi",
+  "nearest_lat": 14.4033878,
+  "nearest_lon": 99.9599051,
+  "nearest_class": "Padi",
+  "nearest_split": "train",
+  "distance_km": 25.027,
+  "cross_cell": true
+ },
+ "nearest_test_to_val": {
+  "test_row": 19,
+  "test_lat": 16.4873457,
+  "test_lon": 100.437456,
+  "test_class": "Padi",
+  "nearest_lat": 16.5223862,
+  "nearest_lon": 100.465021,
+  "nearest_class": "Padi",
+  "nearest_split": "val",
+  "distance_km": 4.88,
+  "cross_cell": true
+ },
+ "nearest_train_pairs_for_test": [
+  {
+   "test_row": 0,
+   "test_lat": 14.5995154,
+   "test_lon": 100.073947,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 25.027,
+   "cross_cell": true
+  },
+  {
+   "test_row": 1,
+   "test_lat": 14.7552553,
+   "test_lon": 100.115896,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 42.575,
+   "cross_cell": true
+  },
+  {
+   "test_row": 2,
+   "test_lat": 14.8018299,
+   "test_lon": 100.114396,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 47.321,
+   "cross_cell": true
+  },
+  {
+   "test_row": 3,
+   "test_lat": 14.8014841,
+   "test_lon": 100.114731,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 47.298,
+   "cross_cell": true
+  },
+  {
+   "test_row": 4,
+   "test_lat": 14.8054812,
+   "test_lon": 100.12007,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 47.917,
+   "cross_cell": true
+  },
+  {
+   "test_row": 5,
+   "test_lat": 14.8750872,
+   "test_lon": 100.097429,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 54.498,
+   "cross_cell": true
+  },
+  {
+   "test_row": 6,
+   "test_lat": 14.9299446,
+   "test_lon": 100.085625,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 60.092,
+   "cross_cell": true
+  },
+  {
+   "test_row": 7,
+   "test_lat": 15.0205971,
+   "test_lon": 100.1407,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 71.332,
+   "cross_cell": true
+  },
+  {
+   "test_row": 8,
+   "test_lat": 15.0667502,
+   "test_lon": 100.167342,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 77.062,
+   "cross_cell": true
+  },
+  {
+   "test_row": 9,
+   "test_lat": 15.0841004,
+   "test_lon": 100.185202,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 79.475,
+   "cross_cell": true
+  },
+  {
+   "test_row": 10,
+   "test_lat": 15.0853937,
+   "test_lon": 100.178836,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 79.406,
+   "cross_cell": true
+  },
+  {
+   "test_row": 11,
+   "test_lat": 15.0735499,
+   "test_lon": 100.174167,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 77.999,
+   "cross_cell": true
+  },
+  {
+   "test_row": 12,
+   "test_lat": 15.0667477,
+   "test_lon": 100.168347,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 77.093,
+   "cross_cell": true
+  },
+  {
+   "test_row": 13,
+   "test_lat": 15.0671713,
+   "test_lon": 100.16804,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 77.128,
+   "cross_cell": true
+  },
+  {
+   "test_row": 14,
+   "test_lat": 15.5744812,
+   "test_lon": 100.145423,
+   "test_class": "Tebu",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 131.736,
+   "cross_cell": true
+  },
+  {
+   "test_row": 15,
+   "test_lat": 15.5741311,
+   "test_lon": 100.144991,
+   "test_class": "Tebu",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 131.69,
+   "cross_cell": true
+  },
+  {
+   "test_row": 16,
+   "test_lat": 15.9659386,
+   "test_lon": 100.128511,
+   "test_class": "Tebu",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 174.687,
+   "cross_cell": true
+  },
+  {
+   "test_row": 17,
+   "test_lat": 15.9664342,
+   "test_lon": 100.124894,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 174.703,
+   "cross_cell": true
+  },
+  {
+   "test_row": 18,
+   "test_lat": 16.3053752,
+   "test_lon": 100.397182,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 216.626,
+   "cross_cell": true
+  },
+  {
+   "test_row": 19,
+   "test_lat": 16.4873457,
+   "test_lon": 100.437456,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 237.311,
+   "cross_cell": true
+  },
+  {
+   "test_row": 20,
+   "test_lat": 16.2462134,
+   "test_lon": 100.415132,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 210.648,
+   "cross_cell": true
+  },
+  {
+   "test_row": 21,
+   "test_lat": 16.2530792,
+   "test_lon": 100.412769,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 211.332,
+   "cross_cell": true
+  },
+  {
+   "test_row": 22,
+   "test_lat": 16.2610979,
+   "test_lon": 100.413238,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 212.211,
+   "cross_cell": true
+  },
+  {
+   "test_row": 23,
+   "test_lat": 16.2672476,
+   "test_lon": 100.418087,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 212.996,
+   "cross_cell": true
+  },
+  {
+   "test_row": 24,
+   "test_lat": 16.22165,
+   "test_lon": 100.457036,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 209.093,
+   "cross_cell": true
+  },
+  {
+   "test_row": 25,
+   "test_lat": 16.2149327,
+   "test_lon": 100.456769,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 208.364,
+   "cross_cell": true
+  },
+  {
+   "test_row": 26,
+   "test_lat": 16.3048083,
+   "test_lon": 100.397163,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 216.564,
+   "cross_cell": true
+  },
+  {
+   "test_row": 27,
+   "test_lat": 16.2334986,
+   "test_lon": 100.457884,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 210.39,
+   "cross_cell": true
+  },
+  {
+   "test_row": 28,
+   "test_lat": 16.2217672,
+   "test_lon": 100.45704,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 209.106,
+   "cross_cell": true
+  },
+  {
+   "test_row": 29,
+   "test_lat": 16.214915,
+   "test_lon": 100.456746,
+   "test_class": "Padi",
+   "nearest_lat": 14.4033878,
+   "nearest_lon": 99.9599051,
+   "nearest_class": "Padi",
+   "nearest_split": "train",
+   "distance_km": 208.361,
+   "cross_cell": true
+  }
+ ],
+ "note": "Spatial-group split prevents a cell from appearing in two splits; adjacent cells can still be close. Distances are great-circle between point coordinates, not field-boundary distances."
+}

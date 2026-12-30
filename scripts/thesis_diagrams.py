@@ -56,7 +56,7 @@ def pipeline_flowchart():
     # -- DATA ------------------------------------------------------------
     lane(82, 96, "DATA")
     box(ax, 29.5, 89, 39, 10,
-        "CropHarvest benchmark\n90,480 raw → 37,004 mapped\n"
+        "CropHarvest benchmark\n113,893 raw → 37,004 mapped\n"
         "16 datasets · global + SEA (n = 126)",
         fc=FC_BLUE, fs=9.2, bold=True)
     box(ax, 70.5, 89, 39, 10,
@@ -92,7 +92,7 @@ def pipeline_flowchart():
 
     fe_left = ["baseline\n216 features", "mdi9\n108 features",
                "variance9\n108 features"]
-    fe_right = ["indices\n264 features", "sar\n248 features",
+    fe_right = ["indices\n264 features", "sar\n236 features",
                 "collapse\n72 features"]
     md_left = ["Random Forest\n400 trees", "Extra Trees\n400 trees",
                "XGBoost\n400 estimators"]
@@ -202,7 +202,7 @@ def benchmark_design():
     chips = [
         ("baseline · 216", 27, 54.8), ("mdi9 · 108", 50, 54.8),
         ("variance9 · 108", 73, 54.8),
-        ("indices · 264", 27, 49.4), ("sar · 248", 50, 49.4),
+        ("indices · 264", 27, 49.4), ("sar · 236", 50, 49.4),
         ("collapse · 72", 73, 49.4),
     ]
     for text, cx, cy in chips:

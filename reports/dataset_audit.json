@@ -1,0 +1,287 @@
+{
+ "raw_labels": 113893,
+ "excluded_is_test": 6049,
+ "excluded_null_classification_label": 61663,
+ "with_classification_label": 46181,
+ "mapped_focus": 7312,
+ "mapped_focus_by_class": {
+  "Rice": 2917,
+  "Corn": 3540,
+  "Sugarcane": 855
+ },
+ "other_pool": 33008,
+ "other_sampled": 33008,
+ "kept_before_missing_feature_files": 40320,
+ "final_rows_in_csv": 37004,
+ "final_class_counts": {
+  "Rice": 2729,
+  "Corn": 3474,
+  "Sugarcane": 747,
+  "Other": 30054
+ },
+ "missing_feature_rows": 3316,
+ "source_datasets_in_csv": 16,
+ "source_dataset_counts": {
+  "canada": 6043,
+  "central-asia": 4894,
+  "croplands": 306,
+  "germany": 1589,
+  "ile-de-france": 5404,
+  "jecam": 12104,
+  "kenya": 258,
+  "lem-brazil": 136,
+  "mali": 148,
+  "mali-helmets-labelling-crops": 1506,
+  "martinique-france": 1549,
+  "reunion-france": 1614,
+  "tanzania": 379,
+  "tanzania-rice-ecaas": 800,
+  "uganda": 225,
+  "zimbabwe": 49
+ },
+ "source_dataset_audit": [
+  {
+   "dataset": "croplands",
+   "raw": 14976,
+   "is_test": 8,
+   "null": 14391,
+   "kept": 577,
+   "focus": 370,
+   "other_pool": 207,
+   "final_rows": 306
+  },
+  {
+   "dataset": "jecam",
+   "raw": 13083,
+   "is_test": 0,
+   "null": 0,
+   "kept": 13083,
+   "focus": 3785,
+   "other_pool": 8544,
+   "final_rows": 12104
+  },
+  {
+   "dataset": "canada",
+   "raw": 9088,
+   "is_test": 0,
+   "null": 0,
+   "kept": 9088,
+   "focus": 100,
+   "other_pool": 7676,
+   "final_rows": 6043
+  },
+  {
+   "dataset": "ile-de-france",
+   "raw": 6184,
+   "is_test": 0,
+   "null": 0,
+   "kept": 6184,
+   "focus": 100,
+   "other_pool": 5304,
+   "final_rows": 5404
+  },
+  {
+   "dataset": "central-asia",
+   "raw": 5302,
+   "is_test": 0,
+   "null": 0,
+   "kept": 5302,
+   "focus": 104,
+   "other_pool": 5198,
+   "final_rows": 4894
+  },
+  {
+   "dataset": "reunion-france",
+   "raw": 2776,
+   "is_test": 0,
+   "null": 0,
+   "kept": 2776,
+   "focus": 251,
+   "other_pool": 1806,
+   "final_rows": 1614
+  },
+  {
+   "dataset": "germany",
+   "raw": 2550,
+   "is_test": 0,
+   "null": 0,
+   "kept": 2550,
+   "focus": 254,
+   "other_pool": 1335,
+   "final_rows": 1589
+  },
+  {
+   "dataset": "martinique-france",
+   "raw": 2421,
+   "is_test": 0,
+   "null": 0,
+   "kept": 2421,
+   "focus": 238,
+   "other_pool": 1526,
+   "final_rows": 1549
+  },
+  {
+   "dataset": "mali-helmets-labelling-crops",
+   "raw": 1506,
+   "is_test": 0,
+   "null": 0,
+   "kept": 1506,
+   "focus": 927,
+   "other_pool": 579,
+   "final_rows": 1506
+  },
+  {
+   "dataset": "lem-brazil",
+   "raw": 860,
+   "is_test": 66,
+   "null": 0,
+   "kept": 794,
+   "focus": 0,
+   "other_pool": 136,
+   "final_rows": 136
+  },
+  {
+   "dataset": "tanzania-rice-ecaas",
+   "raw": 800,
+   "is_test": 0,
+   "null": 0,
+   "kept": 800,
+   "focus": 800,
+   "other_pool": 0,
+   "final_rows": 800
+  },
+  {
+   "dataset": "tanzania",
+   "raw": 392,
+   "is_test": 0,
+   "null": 0,
+   "kept": 392,
+   "focus": 0,
+   "other_pool": 392,
+   "final_rows": 379
+  },
+  {
+   "dataset": "kenya",
+   "raw": 319,
+   "is_test": 41,
+   "null": 0,
+   "kept": 278,
+   "focus": 177,
+   "other_pool": 81,
+   "final_rows": 258
+  },
+  {
+   "dataset": "uganda",
+   "raw": 233,
+   "is_test": 0,
+   "null": 0,
+   "kept": 233,
+   "focus": 108,
+   "other_pool": 125,
+   "final_rows": 225
+  },
+  {
+   "dataset": "mali",
+   "raw": 148,
+   "is_test": 0,
+   "null": 0,
+   "kept": 148,
+   "focus": 49,
+   "other_pool": 99,
+   "final_rows": 148
+  },
+  {
+   "dataset": "zimbabwe",
+   "raw": 49,
+   "is_test": 0,
+   "null": 0,
+   "kept": 49,
+   "focus": 49,
+   "other_pool": 0,
+   "final_rows": 49
+  }
+ ],
+ "other_datasets_raw": 53206,
+ "top_other_raw_labels": [
+  [
+   "cotton",
+   3647
+  ],
+  [
+   "wheat",
+   1883
+  ],
+  [
+   "millet",
+   1257
+  ],
+  [
+   "groundnut",
+   937
+  ],
+  [
+   "sorghum",
+   799
+  ],
+  [
+   "soybean",
+   728
+  ],
+  [
+   "carrot",
+   553
+  ],
+  [
+   "eggplant",
+   449
+  ],
+  [
+   "potato",
+   375
+  ],
+  [
+   "pine",
+   356
+  ],
+  [
+   "eucalyptus",
+   353
+  ],
+  [
+   "forage crops",
+   341
+  ],
+  [
+   "rye",
+   279
+  ],
+  [
+   "cowpea",
+   274
+  ],
+  [
+   "autre légume ou fruit annuel",
+   274
+  ],
+  [
+   "annual crop",
+   274
+  ],
+  [
+   "verger",
+   251
+  ],
+  [
+   "cassava",
+   242
+  ],
+  [
+   "autre légume ou fruit pérenne",
+   231
+  ],
+  [
+   "fruit crop",
+   223
+  ]
+ ]
+}
